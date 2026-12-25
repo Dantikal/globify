@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope/index.css';
+
+@theme {
+  --color-brand: #5b259f;
+  --color-brand-deep: #3d1573;
+  --color-brand-night: #2a0d54;
+  --color-brand-soft: #e4d6f7;
+  --color-brand-mist: #f6f2fc;
+  --color-ink: #1a1d29;
+  --color-ink-soft: #565b6e;
+  --color-sun: #f9d342;
+  --color-sun-deep: #f0c31c;
+  --color-line: #e3dfec;
+  --color-danger: #b3202c;
+  --font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius-card: 22px;
+  --shadow-card: 0 1px 2px rgb(42 13 84 / 0.05), 0 12px 32px -16px rgb(42 13 84 / 0.22);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold text-balance;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-sun);
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .h1 {
+    font-size: clamp(2.25rem, 1.3rem + 4.2vw, 4.25rem);
+    line-height: 1.04;
+  }
+  .h2 {
+    font-size: clamp(1.8rem, 1.35rem + 2vw, 3rem);
+  }
+  .card {
+    @apply rounded-card border border-line bg-white;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-base leading-tight font-bold transition duration-200 active:scale-[0.98] disabled:opacity-60;
+  }
+  .btn-sun {
+    @apply bg-sun text-ink hover:bg-sun-deep;
+  }
+  .btn-brand {
+    @apply bg-brand text-white hover:bg-brand-deep;
+  }
+  .btn-outline {
+    @apply border-2 border-brand/25 text-brand hover:border-brand;
+  }
+  .btn-ghost {
+    @apply border-2 border-white/40 text-white hover:border-white hover:bg-white/10;
+  }
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line bg-white px-4 text-sm font-bold text-ink transition-colors hover:border-brand;
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-brand bg-brand text-white;
+  }
+  .field {
+    @apply min-h-13 w-full rounded-2xl border-2 border-line bg-white px-4 text-base text-ink transition-colors placeholder:text-ink-soft/70 focus:border-brand focus:outline-none;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-danger;
+  }
+  select.field {
+    @apply appearance-none bg-no-repeat pr-12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%235b259f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+  }
+  .link {
+    @apply font-bold text-brand underline decoration-brand/30 decoration-2 underline-offset-4 hover:decoration-brand;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(26 29 41 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
