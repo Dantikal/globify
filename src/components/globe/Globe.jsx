@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight } from 'lucide-react'
 import { useCountries } from '../../api/queries'
-import { globeCountries } from '../../config/site'
+import { BASE, globeCountries } from '../../config/site'
 import { formatFrom } from '../../lib/budget'
 import { CANVAS_SCALE, GLOBE_CENTER, GLOBE_RADIUS, HOME, project } from '../../lib/globeMath'
 import Flag from '../ui/Flag'
@@ -108,8 +108,8 @@ export default function Globe() {
       <nav aria-label={t('hero.globe')} className="relative aspect-square w-full select-none">
         <div className={`transition-opacity duration-700 ${live ? 'opacity-0' : ''}`} aria-hidden="true">
           <picture>
-            <source type="image/avif" srcSet="/images/globe.avif" />
-            <img src="/images/globe.webp" alt="" width="900" height="900" fetchPriority="high" className="absolute max-w-none" style={layer} />
+            <source type="image/avif" srcSet={`${BASE}/images/globe.avif`} />
+            <img src={`${BASE}/images/globe.webp`} alt="" width="900" height="900" fetchPriority="high" className="absolute max-w-none" style={layer} />
           </picture>
           <Rocket className="absolute top-[14%] left-[46%] w-[7%] -rotate-[70deg]" />
         </div>

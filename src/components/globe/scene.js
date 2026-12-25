@@ -5,6 +5,7 @@ import {
   Quaternion, RingGeometry, Scene, ShaderMaterial, SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer,
 } from 'three'
 import borders from './borders.json'
+import { BASE } from '../../config/site'
 import { CANVAS_SCALE, GLOBE_RADIUS, HOME, MASK, arcPoint, fibonacciSphere, toVec, unproject } from '../../lib/globeMath'
 
 const rad = Math.PI / 180
@@ -18,7 +19,7 @@ const ease = (t) => t * t * (3 - 2 * t)
 
 async function loadMask() {
   const image = new Image()
-  image.src = '/images/globe-mask.png'
+  image.src = `${BASE}/images/globe-mask.png`
   await image.decode()
   const canvas = document.createElement('canvas')
   canvas.width = image.width

@@ -5,12 +5,12 @@ import { dehydrate } from '@tanstack/react-query'
 import App from './App'
 import { api } from './api/client'
 import { createQueryClient } from './api/queryClient'
-import { SITE_URL } from './config/site'
+import { BASE, SITE_URL } from './config/site'
 import './i18n'
 import { SeoContext, seoTags } from './lib/seo'
 import { matchRoute, routes } from './routes'
 
-export { SITE_URL }
+export { BASE, SITE_URL }
 
 export async function getPaths() {
   const { data } = await api.get('/countries', { params: { lang: 'ru' } })
@@ -29,7 +29,7 @@ export async function render(url) {
   const html = renderToString(
     <SeoContext value={(props) => { seoProps = props }}>
       <StrictMode>
-        <StaticRouter location={url}>
+        <StaticRouter basename={BASE || '/'} location={BASE + url}>
           <App queryClient={queryClient} />
         </StaticRouter>
       </StrictMode>

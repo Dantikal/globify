@@ -3,12 +3,13 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import App from './App'
 import { createQueryClient } from './api/queryClient'
+import { BASE } from './config/site'
 import { savedLang, setLang } from './i18n'
 import './index.css'
 import { matchRoute } from './routes'
 
 const container = document.getElementById('root')
-const path = window.location.pathname.replace(/(.)\/$/, '$1')
+const path = window.location.pathname.slice(BASE.length).replace(/(.)\/$/, '$1') || '/'
 const lang = savedLang()
 
 async function start() {
@@ -20,7 +21,7 @@ async function start() {
 
   const app = (
     <StrictMode>
-      <BrowserRouter>
+      <BrowserRouter basename={BASE || '/'}>
         <App queryClient={createQueryClient()} state={window.__STATE__} />
       </BrowserRouter>
     </StrictMode>

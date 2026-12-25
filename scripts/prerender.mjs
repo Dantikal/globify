@@ -5,10 +5,10 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
-const { render, getPaths, SITE_URL } = await import('../dist-ssr/entry-server.js')
+const { render, getPaths, BASE, SITE_URL } = await import('../dist-ssr/entry-server.js')
 
 const fonts = readdirSync(join(dist, 'assets')).filter((f) => /^manrope-(cyrillic|latin)-wght.*\.woff2$/.test(f))
-const preload = fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`).join('\n    ')
+const preload = fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${BASE}/assets/${f}" crossorigin />`).join('\n    ')
 const template = readFileSync(join(dist, 'index.html'), 'utf8').replace('</title>', `</title>\n    ${preload}`)
 
 const paths = await getPaths()
@@ -20,6 +20,11 @@ for (const path of [...paths, '*']) {
   const file = join(dist, path === '/' ? 'index.html' : path === '*' ? '404.html' : `${path.slice(1)}.html`)
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, page)
+  // GitHub Pages может открыть /countries как папку, поэтому кладём страницу и туда
+  if (BASE && path !== '/' && path !== '*') {
+    mkdirSync(join(dist, path), { recursive: true })
+    writeFileSync(join(dist, path, 'index.html'), page)
+  }
 }
 
 const urls = paths.map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')

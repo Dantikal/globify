@@ -62,6 +62,10 @@ scripts         пререндеринг и подготовка изображ�
 2. В Environment Variables при необходимости указать `VITE_API_URL` (адрес бэкенда) и `VITE_SITE_URL` (свой домен). Без них сайт работает на mock-данных и берёт домен проекта Vercel.
 3. Deploy. После изменения переменных нужен Redeploy.
 
+## GitHub Pages
+
+Сайт: https://dantikal.github.io/globify/. Каждый push в `main` публикует его через `.github/workflows/pages.yml`. Один раз нужно включить: Settings → Pages → Source → GitHub Actions. Подпапку задаёт переменная сборки `BASE_PATH=/globify/`.
+
 ## Другой хостинг
 
 Страницы лежат как `dist/countries.html`, `dist/countries/italy.html`. Сервер должен открывать их без `.html` и отдавать `404.html` для остальных адресов. Nginx:

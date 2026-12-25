@@ -3,5 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // Подпапка сайта, например /globify/ на GitHub Pages. По умолчанию корень домена
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), tailwindcss()],
 })
