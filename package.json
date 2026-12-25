@@ -8,7 +8,7 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "oxlint",
-    "test": "node --test src/lib",
+    "test": "node --test \"src/**/*.test.js\"",
     "assets:globe": "node scripts/generate-globe.mjs",
     "assets:images": "node scripts/optimize-images.mjs"
   },
